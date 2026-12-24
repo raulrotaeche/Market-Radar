@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Market Radar: returning to your computer</title>
+</head>
+<body>
+<p id="msg">Returning to Market Radar on this computer…</p>
+<script>
+  // Passes the bank's answer on to Market Radar on this same computer. Stores, logs and loads nothing.
+  (function () {
+    var q = new URLSearchParams(location.search), out = new URLSearchParams();
+    ["code", "state", "error"].forEach(function (k) { if (q.get(k)) out.set(k, q.get(k)); });
+    if (out.get("state")) {
+      location.replace("http://127.0.0.1:9999/api/finances/bank/callback?" + out.toString());
+    } else {
+      document.getElementById("msg").textContent = "Nothing to pass on. Start again from Market Radar, Personal Finance, Settings.";
+    }
+  })();
+</script>
+<noscript>This page needs JavaScript to return to Market Radar.</noscript>
+</body>
+</html>
